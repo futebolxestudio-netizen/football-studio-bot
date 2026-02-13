@@ -1,0 +1,24 @@
+const express = require("express");
+const cors = require("cors");
+
+const app = express();
+app.use(cors());
+
+let resultados = [
+  { rodada: 1, resultado: "CASA" },
+  { rodada: 2, resultado: "VISITANTE" }
+];
+
+app.get("/", (req, res) => {
+  res.send("Servidor Football Studio Bot rodando 🚀");
+});
+
+app.get("/api/resultados", (req, res) => {
+  res.json(resultados);
+});
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("Servidor rodando na porta " + PORT);
+});
